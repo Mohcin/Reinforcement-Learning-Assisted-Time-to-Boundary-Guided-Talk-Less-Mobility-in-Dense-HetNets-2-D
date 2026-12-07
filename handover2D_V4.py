@@ -1,29 +1,4 @@
-# -*- coding: utf-8 -*-
-"""
-handover2D_V3_no_matched_ddqn.py  --  2-D square-grid simulator for
-"RL-assisted Time-To-Boundary guided talk-less mobility with selective DAPS".
 
-Reviewer-focused revision of V2. Same TTB / selective DAPS / tabular Q-learning
-framework and nominal parameters. No protocol conformance claim.
-DAPS_ON reserves a candidate for DAPS-assisted HO; physical dual-active time is
-limited to the HO interruption proxy, not continuous link selection.
-Reviewer-focused experiments (see --help):
-  - Matched rule-only controller and adapted external baselines, including DDQN-DAPS.
-  - Retrained TTB, queue-state, queue-reward, DAPS and safeguard ablations.
-  - Common per-cell and per-packet traces within each evaluation scenario.
-  - Separate measurement and signalling counts; normalized energy proxy.
-  - Raw per-seed results, descriptive statistics, paired inference and CIs.
-  - Frozen-policy speed/load, scenario, threshold and radio sensitivity;
-    independent training repeats, reward retraining and Pareto analysis.
-
-The nominal V2 DAPS interruption proxy is retained. Optional source-service
-continuity is evaluated separately. No claim of 3GPP protocol conformance,
-physical energy savings, or exact reproduction of the cited DDQN paper.
-
-Quick test: python handover2D_V3_no_matched_ddqn.py --quick --out out_quick
-Main paper evaluation: python handover2D_V3_no_matched_ddqn.py --tune_a3 --tune_rule --run_ablation --eval_runs 30 --out out_main
-Full reviewer experiments: python handover2D_V3_no_matched_ddqn.py --all_reviews --eval_runs 30 --sweep_runs 30 --out out_review
-"""
 from __future__ import annotations
 
 import argparse, csv, json, math, os, hashlib, platform
